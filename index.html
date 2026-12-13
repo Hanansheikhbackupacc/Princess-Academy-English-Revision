@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Princess Academy English Revision</title>
+<meta name="claude:search" content="A Grade 2 English revision game for girls with a pink princess academy theme. Players explore four worlds: reading True/False detectives, picture vocabulary, grammar castle with drag-and-drop, and spelling magic. Like a sparkly quiz game for kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6dcff;--card:#fff;--ink:#4a2c6b;--pink:#ff7eb6;--pink2:#ffc2dd;--lav:#b9a4f5;--blue:#bfe3ff;--ok:#5fd4a0;--bad:#ff8a8a;--sh:0 8px 0 rgba(150,110,200,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Baloo 2','Comic Sans MS',system-ui,sans-serif;color:#3b2356;background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,#d5ecff);background-attachment:fixed;font-size:20px;overflow-x:hidden}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0}
+.deco i{position:absolute;font-style:normal;font-size:2rem;opacity:.55;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-22px) rotate(10deg)}}
+main{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:32px;padding:22px;box-shadow:var(--sh);border:4px solid var(--pink2);margin:14px 0}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0;line-height:1.05;color:#d6338a}
+h2{margin:.2em 0;font-size:1.6rem}
+.center{text-align:center}
+.big{font-size:clamp(4rem,18vw,7rem);line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) scale(1.05)}}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;padding:12px 26px;color:#fff;background:linear-gradient(#ff8fc2,#f2559f);box-shadow:0 6px 0 #c23d82;font-size:1.15rem;transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #c23d82}
+button:focus-visible{outline:4px solid #7a5cff;outline-offset:3px}
+.ghost{background:linear-gradient(#c9b8ff,#9d83f0);box-shadow:0 6px 0 #6f55c9}
+.start{font-size:1.7rem;padding:16px 44px;margin-top:14px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.w{border-radius:28px;padding:18px;text-align:center;color:#4a2c6b;border:4px solid #fff;box-shadow:var(--sh);cursor:pointer;background:var(--c);font:inherit;font-weight:800;display:block;width:100%}
+.w:active{box-shadow:none}
+.w .ic{font-size:3.4rem;display:block}
+.w small{display:block;font-weight:600;font-size:.9rem}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.bar{height:16px;background:#f3e6ff;border-radius:99px;overflow:hidden;flex:1;min-width:120px;border:2px solid var(--lav)}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,#ff9ed0,#b9a4f5);width:0;transition:width .4s}
+.tag{display:inline-block;background:#ffe0f0;color:#c0287a;border-radius:99px;padding:2px 14px;font-weight:800;font-size:.9rem}
+.pass{background:#fff9fd;border:3px dashed var(--pink);border-radius:22px;padding:14px 16px;line-height:1.6;font-size:1.15rem;color:#3b2356}
+mark{background:#ffe97a;border-radius:8px;padding:0 5px;color:#3b2356}
+.pic{display:flex;justify-content:center;align-items:center;font-size:clamp(3.2rem,15vw,5.5rem);background:linear-gradient(#e9f6ff,#f5e8ff);border-radius:24px;padding:12px;margin:10px 0;min-height:110px;flex-wrap:wrap;gap:4px;text-align:center}
+.pic b{font-size:1rem;width:100%;color:#7a4fb5}
+.scene span{display:inline-block}.scene .f{margin-left:-2.4rem;position:relative;z-index:2}
+.q{font-size:1.55rem;font-weight:800;margin:.4em 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.o{background:#fff;color:#3b2356;border:4px solid var(--lav);box-shadow:0 6px 0 #cdbdf5;border-radius:22px;padding:14px 8px;font-size:1.3rem}
+.o:disabled{opacity:.45}
+.o.ok{background:var(--ok);color:#fff;border-color:#2fae7c;animation:pop .4s}
+.o.no{background:var(--bad);color:#fff;border-color:#e45a5a;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+.drop{display:inline-block;min-width:120px;border-bottom:5px dashed var(--pink);color:#d6338a;text-align:center;padding:0 8px;border-radius:10px}
+.drop.over{background:#ffe0f0}.drop.fill{border-bottom-style:solid;color:#2fae7c}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{background:linear-gradient(#bfe3ff,#8ec9ff);color:#2b3f77;box-shadow:0 6px 0 #6fa8e0;cursor:grab;touch-action:manipulation;user-select:none}
+.fb{min-height:64px;margin:12px 0;font-size:1.25rem;font-weight:700;padding:10px 14px;border-radius:20px}
+.fb.g{background:#dcf8ea}.fb.b{background:#ffe3e3}
+.stars{font-size:2.2rem;letter-spacing:4px}
+.fx{position:fixed;font-size:2rem;z-index:9;pointer-events:none;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-240px) rotate(300deg);opacity:0}}
+.speak{padding:6px 16px;font-size:1rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="deco" id="deco"></div>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const T=(t,pic,opts,ans,why,tag)=>({k:'mc',q:t,pic,opts,ans,why,tag});
+const D=(t,pic,opts,ans,why,tag)=>({k:'dr',q:t,pic,opts,ans,why,tag});
+const P=[
+ 'It’s <mark>four o’clock</mark> on <mark>Monday</mark> in Riyadh, Saudi Arabia. Ahmed and his father are at <mark>Riyadh Zoo</mark>. They are taking pictures of the animals. Ahmed’s favorite animal is the <mark>antelope</mark>. They are having fun.',
+ 'It’s <mark>two o’clock</mark> on <mark>Saturday</mark> in Jeddah, Saudi Arabia. Laila and her brother are at the <mark>aquarium</mark>. They are looking at the fish. Laila’s favorite animal is the <mark>turtle</mark>. They are happy.'];
+const TF=['True','False'];
+const tf=(p,t,a,w)=>({k:'mc',p,q:t,opts:TF,ans:a,why:w,tag:'Reading '+(p+1),big:1});
+const SC=(a,b)=>`<div class="scene"><span>${a}</span><span class="f">${b}</span></div>`;
+const W=[
+{n:'Reading Detectives',ic:'📖',c:'#ffd0e6',s:'True or False',items:[
+ tf(0,'It’s four o’clock on Monday.','True','Yes! The passage says four o’clock on Monday.'),
+ tf(0,'Ahmed and his father are at Riyadh Zoo.','True','Yes! They are at Riyadh Zoo taking pictures.'),
+ tf(0,'Ahmed’s favorite animal is the lion.','False','Ahmed’s favorite animal is the antelope, not the lion.'),
+ tf(1,'Laila and her brother are at the aquarium.','True','Yes! They are looking at the fish at the aquarium.'),
+ tf(1,'It’s two o’clock on Sunday.','False','It’s two o’clock on Saturday, not Sunday.'),
+ tf(1,'Laila’s favorite animal is the shark.','False','Laila’s favorite animal is the turtle, not the shark.')]},
+{n:'Vocabulary Adventure',ic:'🏰',c:'#d9ccff',s:'Places and rules',items:[
+ T('Where can you borrow books?','🏛️📚<b>Library</b>',['🏦 Bank','🖼️ Museum','📚 Library'],'📚 Library','You borrow books from the library.'),
+ T('Where can you see old things and paintings?','🏺🖼️<b>Museum</b>',['🧸 Toy store','🖼️ Museum','🏦 Bank'],'🖼️ Museum','A museum has old things and paintings.'),
+ T('Where can you see fish and whales?','🐋🐠<b>Aquarium</b>',['🐠 Aquarium','🏦 Bank','📚 Library'],'🐠 Aquarium','Fish and whales live in the aquarium.'),
+ T('Where should you put your trash?','🗑️',['On the floor','On the bench','In the trash can'],'In the trash can','Keep our world clean. Trash goes in the trash can!'),
+ T('Where can you buy a toy?','🧸🚗🔤<b>Toy store</b>',['🧸 Toy store','🏦 Bank','🖼️ Museum'],'🧸 Toy store','You buy toys at the toy store.'),
+ T('Which place has lions and monkeys?','🦁🐒🐘<b>Zoo</b>',['📚 Library','🦒 Zoo','🏦 Bank'],'🦒 Zoo','Lions and monkeys live in the zoo.'),
+ T('Where can you buy a pet?','🐶🐱🐰<b>Pet shop</b>',['🖼️ Museum','🏦 Bank','🐾 Pet shop'],'🐾 Pet shop','Pets are sold at the pet shop.'),
+ T('What should you do in a museum?','🤫🖼️',['Shout loudly','Be quiet','Run fast'],'Be quiet','We should be quiet so everyone can enjoy the art.')]},
+{n:'Grammar Castle',ic:'👑',c:'#bfe3ff',s:'am, is, are, places, advice, hers, his',items:[
+ T('Look! The girls ___ drawing pictures.','👧👧🎨',['is','am','are'],'are','“The girls” means more than one, so we use are.','Present Continuous'),
+ T('___ the cat sleeping?','🐱💤',['Are','Is','Am'],'Is','One cat, so the question starts with Is.','Present Continuous'),
+ T('I ___ reading a book.','👧📖',['am','is','are'],'am','With I we always say am.','Present Continuous'),
+ T('The boys ___ playing football.','👦👦⚽',['am','are','is'],'are','“The boys” is plural, so we use are.','Present Continuous'),
+ D('Mia ___ dancing.','💃',['is','are','am'],'is','Mia is one girl, so we say is.','Present Continuous'),
+ T('The ball is ___ the shark.',SC('🦈','⚽'),['behind','between','in front of'],'in front of','The ball is in front of the shark.','Prepositions of Place'),
+ T('The pencil is ___ the two books.','<span>📕</span><span>✏️</span><span>📕</span>',['in front of','between','behind'],'between','The pencil is in the middle: between the books.','Prepositions of Place'),
+ D('The cat is ___ the box.',SC('🐱','📦'),['behind','between','in front of'],'behind','The box hides the cat, so the cat is behind it.','Prepositions of Place'),
+ T('You ___ run in the library.','🏃🚫📚',['shouldn’t','should','are'],'shouldn’t','Running is not polite in a library. Walk slowly!','Should / Shouldn’t'),
+ T('You ___ put your trash in the trash can.','🗑️✅',['shouldn’t','are','should'],'should','Good advice! You should keep places clean.','Should / Shouldn’t'),
+ D('You ___ shout in a museum.','🤫🖼️',['should','shouldn’t'],'shouldn’t','Shouting is bad behavior. Be quiet!','Should / Shouldn’t'),
+ T('This bag is Laila’s. The bag is ___.','👧🎒',['she','hers','her'],'hers','Laila is a girl, so the bag is hers.','Possessive Pronouns'),
+ T('This is Ahmed’s ball. The ball is ___.','👦⚽',['him','he','his'],'his','Ahmed is a boy, so the ball is his.','Possessive Pronouns'),
+ D('This is Omar’s kite. The kite is ___.','👦🪁',['his','hers'],'his','Omar is a boy, so the kite is his.','Possessive Pronouns')]},
+{n:'Spelling Magic',ic:'🦋',c:'#ffe9a8',s:'Letters and words',items:[
+ T('ch_mp','🐒',['e','i','y'],'i','chimp! A chimp is a clever monkey.','Missing letter'),
+ T('fi_h','🐟',['h','ch','s'],'s','fish! f-i-s-h.','Missing letter'),
+ T('chai_','🪑',['c','r','b'],'r','chair! We sit on a chair.','Missing letter'),
+ T('Choose the correctly spelled word:','🎨',['paintes','paints','paintts'],'paints','paints. We just add s.','Correct spelling'),
+ T('Choose the correctly spelled word:','🍽️',['dishs','dishies','dishes'],'dishes','dishes. Words ending in sh add es.','Correct spelling'),
+ T('Choose the correctly spelled word:','👧📺👀<b>She ___ TV.</b>',['watches','watchs','watchies'],'watches','She watches TV. Words ending in ch add es.','Correct spelling')]}
+];
+const st={w:-1,i:0,first:0,tries:0,done:[0,0,0,0],stars:[0,0,0,0]};
+let ac;
+function snd(a,d=.14,t='sine'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();a.forEach((f,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+j*d;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)})}catch(e){}}
+const good=()=>snd([660,880,1100]), bad=()=>snd([300,220],.18,'triangle');
+function burst(){for(let i=0;i<14;i++){const e=document.createElement('div');e.className='fx';e.textContent=['⭐','💖','✨','🦋','🌸'][i%5];e.style.left=(30+Math.random()*40)+'vw';e.style.top='55vh';e.style.setProperty('--x',(Math.random()*240-120)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function welcome(){app.innerHTML=`<div class="card center"><div class="big">👸🦄</div><h1>Welcome, Little Star! ✨</h1><h2>Let’s Play and Review English!</h2><p>🌸 Four magic worlds are waiting for you 🦋</p><button class="start" onclick="snd([523,659,784,1046]);hub()">START GAME 🎀</button></div>`}
+function hub(){st.w=-1;const tot=st.stars.reduce((a,b)=>a+b,0);
+ app.innerHTML=`<div class="card center"><h1>Princess Academy 👑</h1><p>Pick a world! You have <b>${tot} ⭐</b> of 12</p></div><div class="worlds">${W.map((w,i)=>`<button class="w" style="--c:${w.c}" onclick="play(${i})"><span class="ic">${w.ic}</span>World ${i+1}<br>${w.n}<small>${w.s}</small><span>${'⭐'.repeat(st.stars[i])}${'☆'.repeat(3-st.stars[i])}</span></button>`).join('')}</div>${allDone()?'<div class="card center"><h2>You finished every world! 🎉</h2><button onclick="cert()">🎓 Get my certificate</button></div>':''}`}
+function play(i){st.w=i;st.i=0;st.first=0;item()}
+function item(){const w=W[st.w],it=w.items[st.i];st.tries=0;
+ const pass=it.p!==undefined?`<div class="pass">${P[it.p]}</div><p class="center"><button class="ghost speak" onclick="say(P[${it.p}])">🔊 Read it to me</button></p>`:'';
+ const q=it.q.replace('___','<span class="drop" id="dz">&nbsp;&nbsp;?&nbsp;&nbsp;</span>');
+ app.innerHTML=`<div class="top"><button class="ghost speak" onclick="hub()">🏠 Home</button><div class="bar"><b style="width:${st.i/w.items.length*100}%"></b></div><span>${w.ic} ${st.i+1}/${w.items.length}</span></div>
+ <div class="card">${it.tag?`<span class="tag">${it.tag}</span>`:''}${pass}${it.pic?`<div class="pic">${it.pic}</div>`:''}
+ <div class="q">${q} <button class="ghost speak" onclick="say(W[${st.w}].items[${st.i}].q.replace('___','blank'))" aria-label="Read aloud">🔊</button></div>
+ ${it.k==='mc'?`<div class="opts">${it.opts.map((o,j)=>`<button class="o" onclick="pick(this,${j})">${o}</button>`).join('')}</div>`:`<div class="chips">${it.opts.map((o,j)=>`<button class="chip" draggable="true" data-j="${j}" onclick="drop(${j})">${o}</button>`).join('')}</div><p class="center">Drag a word to the blank, or tap it ✨</p>`}
+ <div class="fb" id="fb" aria-live="polite"></div><div class="center" id="nx"></div></div>`;
+ if(it.k==='dr'){const z=$('#dz');document.querySelectorAll('.chip').forEach(c=>c.ondragstart=e=>e.dataTransfer.setData('text',c.dataset.j));z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');drop(+e.dataTransfer.getData('text'))}}}
+function res(ok,btn,val){const it=W[st.w].items[st.i],fb=$('#fb');
+ if(ok){good();burst();if(!st.tries)st.first++;fb.className='fb g';fb.innerHTML='🌟 '+['Great job!','Super star!','Magical!','You did it!'][st.i%4]+' '+it.why;
+  document.querySelectorAll('.o,.chip').forEach(b=>b.disabled=true);
+  $('#nx').innerHTML=`<button onclick="next()">${st.i+1<W[st.w].items.length?'Next ➜':'Finish 🏆'}</button>`}
+ else{bad();st.tries++;fb.className='fb b';fb.innerHTML='💕 Oops! Not this one. Try again, you can do it!';btn.classList.add('no');setTimeout(()=>btn.classList.remove('no'),500);if(btn.classList.contains('o'))btn.disabled=true}}
+function pick(b,j){const it=W[st.w].items[st.i];const ok=it.opts[j]===it.ans;if(ok)b.classList.add('ok');res(ok,b)}
+function drop(j){const it=W[st.w].items[st.i],ok=it.opts[j]===it.ans,b=document.querySelector(`.chip[data-j="${j}"]`);if(ok){const z=$('#dz');z.textContent=it.ans;z.classList.add('fill')}res(ok,b)}
+function next(){const w=W[st.w];st.i++;if(st.i<w.items.length)return item();
+ const r=st.first/w.items.length,s=r>=.99?3:r>=.6?2:1;st.stars[st.w]=Math.max(st.stars[st.w],s);snd([523,659,784,1046,1318],.16);burst();
+ app.innerHTML=`<div class="card center"><div class="big">🏆</div><h1>World complete!</h1><div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${st.first} of ${w.items.length} right on the first try.</p><p>${s==3?'Perfect! You are a real princess scholar! 👑':'Play again to win all 3 stars! 💖'}</p><button onclick="play(${st.w})">Play again 🔁</button> <button class="ghost" onclick="hub()">Back to worlds 🏰</button>${allDone()?'<p><button onclick="cert()">🎓 Get my certificate</button></p>':''}</div>`}
+const allDone=()=>st.stars.every(s=>s>0);
+function cert(){app.innerHTML=`<div class="card center"><div class="big">🎓</div><h1>Your Certificate</h1><p>What is your name?</p><input id="nm" maxlength="24" placeholder="Type your name" style="font:inherit;font-size:1.6rem;text-align:center;padding:10px;border-radius:20px;border:4px solid #b9a4f5;width:90%;max-width:360px;color:#3b2356;background:#fff"><p><button onclick="makeCert()">Make my certificate ✨</button></p><button class="ghost speak" onclick="hub()">🏠 Back</button></div>`;$('#nm').focus()}
+function makeCert(){const nm=$('#nm').value.trim();if(!nm){$('#nm').focus();return}
+ const c=document.createElement('canvas');c.width=1200;c.height=850;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,'#ffe3f1');g.addColorStop(.5,'#f0e8ff');g.addColorStop(1,'#d5ecff');x.fillStyle=g;x.fillRect(0,0,1200,850);
+ x.strokeStyle='#ff7eb6';x.lineWidth=14;x.strokeRect(30,30,1140,790);x.strokeStyle='#b9a4f5';x.lineWidth=5;x.strokeRect(55,55,1090,740);
+ const F="'Baloo 2','Comic Sans MS',sans-serif";x.textAlign='center';
+ x.font='70px serif';x.fillText('🌸  🦋  👑  🦋  🌸',600,150);
+ x.fillStyle='#d6338a';x.font='800 78px '+F;x.fillText('Certificate of Achievement',600,255);
+ x.fillStyle='#3b2356';x.font='500 36px '+F;x.fillText('This certificate is proudly given to',600,335);
+ let s=110;x.font='800 '+s+'px '+F;while(x.measureText(nm).width>950&&s>40){s-=6;x.font='800 '+s+'px '+F}
+ x.fillStyle='#7a4fb5';x.fillText(nm,600,470);x.strokeStyle='#ff7eb6';x.lineWidth=4;x.beginPath();x.moveTo(250,500);x.lineTo(950,500);x.stroke();
+ x.fillStyle='#3b2356';x.font='500 36px '+F;x.fillText('for finishing all four worlds of',600,570);x.fillText('English Revision, Grade 2 Second Exam',600,620);
+ x.font='60px serif';x.fillText('⭐'.repeat(Math.min(12,st.stars.reduce((a,b)=>a+b,0))),600,710);
+ x.font='500 30px '+F;x.fillText('Princess Academy  •  '+new Date().toLocaleDateString('en-GB'),600,775);
+ snd([523,659,784,1046,1318],.16);burst();
+ app.innerHTML=`<div class="card center"><h2>Congratulations, ${nm.replace(/[<>&]/g,'')}! 🎉</h2><img alt="Certificate" src="${c.toDataURL('image/png')}" style="width:100%;border-radius:16px"><p>To keep it, press and hold the picture and choose Save, or take a screenshot 📸</p><button class="ghost" onclick="hub()">Back to worlds 🏰</button></div>`}
+const de=$('#deco');['🌸','🦋','⭐','💖','🎀','✨','🌷','🦄'].forEach((e,i)=>{const s=document.createElement('i');s.textContent=e;s.style.left=(i*13+3)%95+'%';s.style.top=(i*29+7)%88+'%';s.style.animationDelay=(i*.7)+'s';de.appendChild(s)});
+welcome();
+</script>
+</body>
+</html>
